@@ -68,9 +68,9 @@ function removeDOMElement(
     }
 	if ( extraArgs.loop ) { return; }
     runAt(( ) => {
-        const quit = extraArgs.quit || 0;
-        if ( quit !== 0 ) {
-            setTimeout(( ) => { stop(); }, quit);
+        const quitAfter = extraArgs.quitAfter || 0;
+        if ( quitAfter !== 0 ) {
+            setTimeout(( ) => { stop(); }, quitAfter);
         } else {
             stop();
         }
@@ -103,19 +103,16 @@ function removeStylePropertys(
 	    };
 	    let sedCount = extraArgs.sedCount || 0;
 	    const handleNode = node => {
-			const removePropertyAll = (element, properties) => {
-				  if (!element.style) { return; }
-				  const removeStyles = properties.split(/[\s,;|+]+/).filter(Boolean);
-				  removeStyles.forEach(property => {
-				    const kebabProp = property.startsWith('--') ? property : property.replace(/([A-Z])/g, "-$1").toLowerCase();
-				    element.style.removeProperty(kebabProp);
-				  });
-			};
 			const nodes = document.querySelectorAll(selector);
 			try { 
 			for ( const elem of nodes ) {
 					   if ( elem ) {
-						    removePropertyAll(elem, props);
+						    if (!elem.style) { return; }
+				  			const removeStyles = props.split(/[\s,;|+]+/).filter(Boolean);
+				  			removeStyles.forEach(property => {
+				    			const kebabProp = property.startsWith('--') ? property : property.replace(/([A-Z])/g, "-$1").toLowerCase();
+				    			elem.style.removeProperty(kebabProp);
+				  			});
 					   }
 			}
 			} catch { }	
@@ -153,9 +150,9 @@ function removeStylePropertys(
 	    }
 		  if ( extraArgs.loop ) { return; }
 	      runAt(( ) => {
-	        const quit = extraArgs.quit || 0;
-	        if ( quit !== 0 ) {
-	            setTimeout(( ) => { stop(); }, quit);
+	        const quitAfter = extraArgs.quitAfter || 0;
+	        if ( quitAfter !== 0 ) {
+	            setTimeout(( ) => { stop(); }, quitAfter);
 	        } else {
 	            stop();
 	        }
@@ -228,9 +225,9 @@ function insertClass(
     }
 	if ( extraArgs.loop ) { return; }
     runAt(( ) => {
-        const quit = extraArgs.quit || 0;
-        if ( quit !== 0 ) {
-            setTimeout(( ) => { stop(); }, quit);
+        const quitAfter = extraArgs.quitAfter || 0;
+        if ( quitAfter !== 0 ) {
+            setTimeout(( ) => { stop(); }, quitAfter);
         } else {
             stop();
         }
