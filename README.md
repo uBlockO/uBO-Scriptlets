@@ -1,5 +1,5 @@
 # uBO-Scriptlets
-A custom arsenal of scriptlets to be used for injecting userscripts via uBlock Origin.
+Arsenal of scriptlets to be used for injecting userscripts via uBlock Origin.
 
 CDN - https://ubo-scriptlets.pages.dev/scriptlets.js
 
