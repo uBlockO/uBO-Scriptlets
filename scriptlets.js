@@ -106,8 +106,7 @@ function removeStylePropertys(
 			const nodes = document.querySelectorAll(selector);
 			try { 
 			for ( const elem of nodes ) {
-					   if ( elem ) {
-						    if (!elem.style) { return; }
+					   if ( elem && elem.style ) {
 				  			const removeStyles = props.split(/[\s,;|+]+/).filter(Boolean);
 				  			removeStyles.forEach(property => {
 				    			const kebabProp = property.startsWith('--') ? property : property.replace(/([A-Z])/g, "-$1").toLowerCase();
